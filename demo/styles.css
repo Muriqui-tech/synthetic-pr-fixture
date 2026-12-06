@@ -1,0 +1,36 @@
+:root {
+  color: #151b28;
+  background: #f4f6fa;
+  font: 1rem system-ui, sans-serif;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  place-items: center;
+}
+
+main {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  padding: 2rem;
+  border: 1px solid #dce1eb;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.status {
+  display: inline-block;
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.4rem;
+  color: #fff;
+  background: #166534;
+  font-weight: 700;
+}
