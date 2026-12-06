@@ -24,3 +24,7 @@ test('criterion 3: strips leading and trailing "-"', () => {
 test('criterion 3: "  Ship it -- now!  " becomes "ship-it-now"', () => {
   assert.equal(formatSlug('  Ship it -- now!  '), 'ship-it-now');
 });
+
+test('criterion 5: whitespace-only input throws RangeError "A slug needs a label"', () => {
+  assert.throws(() => formatSlug('   '), { name: 'RangeError', message: 'A slug needs a label' });
+});

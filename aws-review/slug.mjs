@@ -7,8 +7,11 @@
  * @returns {string}
  */
 export function formatSlug(label) {
-  return label
-    .trim()
+  const trimmed = label.trim();
+  if (trimmed === '') {
+    throw new RangeError('A slug needs a label');
+  }
+  return trimmed
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
