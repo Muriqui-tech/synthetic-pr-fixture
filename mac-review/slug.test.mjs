@@ -10,6 +10,13 @@ test('trims surrounding whitespace and lowercases the result', () => {
   assert.equal(formatSlug('  HeLLo WoRLD  '), 'hello-world');
 });
 
+test('throws for whitespace-only input', () => {
+  assert.throws(() => formatSlug('   '), {
+    name: 'RangeError',
+    message: 'A slug needs a label',
+  });
+});
+
 test('collapses runs of non-ASCII alphanumeric characters and trims edge hyphens', () => {
   assert.equal(formatSlug('  Ship it -- now!  '), 'ship-it-now');
   assert.equal(formatSlug(' --Ship it-- '), 'ship-it');
